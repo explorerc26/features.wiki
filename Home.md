@@ -13,3 +13,7 @@ The Stream interface in java.util .stream.Stream defines many operations, which 
 Stream operations that can be connected are called intermediate operations. They can be connected together because their return type is a Stream. Operations that close a stream pipeline are called terminal operations. They produce a result from a pipeline such as a List, an Integer, or even void (any non-Stream type).
 
 You might be wondering why the distinction is important. Well, intermediate operations do not perform any processing until a terminal operation is invoked on the stream pipeline; they are “lazy.”This is because intermediate operations can usually be “merged” and processed into a single pass by the terminal operation.
+
+As per the forEach doc:
+For parallel stream pipelines, this operation does not guarantee to respect the encounter order of the stream, as doing so would sacrifice the benefit of parallelism. For any given element, the action may be performed at whatever time and in whatever thread the library chooses. If the action accesses shared state, it is responsible for providing the required synchronization.
+You need to use forEachOrdered, not forEach if the stream is sorted.
