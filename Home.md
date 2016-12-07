@@ -17,3 +17,4 @@ You might be wondering why the distinction is important. Well, intermediate oper
 As per the forEach doc:
 For parallel stream pipelines, this operation does not guarantee to respect the encounter order of the stream, as doing so would sacrifice the benefit of parallelism. For any given element, the action may be performed at whatever time and in whatever thread the library chooses. If the action accesses shared state, it is responsible for providing the required synchronization.
 You need to use forEachOrdered, not forEach if the stream is sorted.
+forEachOrdered processes the elements of the stream in the order specified by its source, regardless of whether you executed the stream in serial or parallel. Note that you may lose the benefits of parallelism if you use operations like forEachOrdered with parallel streams
